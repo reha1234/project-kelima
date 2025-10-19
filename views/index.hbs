@@ -1,0 +1,45 @@
+<div class="row">
+  <div class="col-12">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1>Selamat Datang di Project Manager</h1>
+      <a href="/add" class="btn btn-primary">Tambah Project Baru</a>
+    </div>
+
+    {{#if projects.length}}
+      <div class="row">
+        {{#each projects}}
+          <div class="col-md-4 mb-4">
+            <div class="card h-100">
+              {{#if gambar}}
+                <img
+                  src="{{gambar}}"
+                  class="card-img-top"
+                  alt="{{nama}}"
+                  style="height: 200px; object-fit: cover;"
+                />
+              {{else}}
+                <div
+                  class="card-img-top bg-light d-flex align-items-center justify-content-center"
+                  style="height: 200px;"
+                >
+                  <span class="text-muted">No Image</span>
+                </div>
+              {{/if}}
+              <div class="card-body">
+                <h5 class="card-title">{{nama}}</h5>
+                <p class="card-text">{{deskripsi}}</p>
+                <p class="text-muted"><small>Tanggal:
+                    {{formatDate tanggal}}</small></p>
+              </div>
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <div class="text-center py-5">
+        <h3 class="text-muted">Belum ada project</h3>
+        <p>Silakan tambah project baru dengan mengklik tombol di atas</p>
+      </div>
+    {{/if}}
+  </div>
+</div>
